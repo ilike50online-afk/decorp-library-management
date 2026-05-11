@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dagupan Electric Corporation (DECORP) - Library Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .left-panel, .right-panel {
+            flex: 1;
+        }
+
+        .panel {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+        }
+
+        .panel h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 3px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-edit {
+            background-color: #17a2b8;
+            color: white;
+            padding: 4px 8px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .btn-edit:hover {
+            background-color: #138496;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-success {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #229954;
+        }
+
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+        .table-container {
+            margin: 20px;
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status-available {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .status-borrowed {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .bottom-buttons {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 600px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        .alert {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Notification System */
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .notification {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            max-width: 400px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .notification.success {
+            background-color: #27ae60;
+            border-left: 4px solid #229954;
+        }
+
+        .notification.error {
+            background-color: #e74c3c;
+            border-left: 4px solid #c0392b;
+        }
+
+        .notification.info {
+            background-color: #3498db;
+            border-left: 4px solid #2980b9;
+        }
+
+        .notification.checkout {
+            background-color: #f39c12;
+            border-left: 4px solid #e67e22;
+        }
+
+        .notification.checkin {
+            background-color: #9b59b6;
+            border-left: 4px solid #8e44ad;
+        }
+
+        /* Letter Shortcuts */
+        .letter-shortcuts {
+            margin-bottom: 8px;
+            padding: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .letter-hint {
+            color: #6c757d;
+            font-weight: bold;
+            margin-right: 8px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .letter-buttons {
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        .letter-btn {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            line-height: 22px;
+            text-align: center;
+            background-color: #3498db;
+            color: white;
+            border: 1px solid #2980b9;
+            border-radius: 3px;
+            margin: 1px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .letter-btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.1);
+        }
+
+        .letter-btn:active {
+            transform: scale(0.95);
+        }
+
+        .letter-btn.disabled {
+            background-color: #e9ecef;
+            color: #6c757d;
+            border-color: #ced4da;
+            cursor: not-allowed;
+        }
+
+        .letter-btn.disabled:hover {
+            transform: none;
+        }
+
+        .overdue-days {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .logs-panel {
+            margin-top: 20px;
+        }
+
+        .logs-container {
+            max-height: 200px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+        }
+
+        .log-entry {
+            padding: 5px;
+            margin-bottom: 5px;
+            border-left: 3px solid #3498db;
+            background-color: white;
+            font-size: 13px;
+        }
+
+        .log-entry.add {
+            border-left-color: #27ae60;
+        }
+
+        .log-entry.delete {
+            border-left-color: #e74c3c;
+        }
+
+        .log-entry.checkout {
+            border-left-color: #f39c12;
+        }
+
+        .log-entry.checkin {
+            border-left-color: #3498db;
+        }
+
+        .log-time {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .log-message {
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="{{ url_for('static', filename='decorplogo.webp') }}" alt="DECORP Logo" class="logo">
+            <h1>Dagupan Electric Corporation (DECORP) - Library Management System</h1>
+            <div style="margin-left: auto;">
+                <a href="/members" class="btn btn-secondary" style="background-color: #2c3e50; color: white;">Manage Members</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Panel - Add New Book -->
+            <div class="left-panel">
+                <div class="panel">
+                    <h3>Add New Book</h3>
+                    <form id="addBookForm">
+                        <div class="form-group">
+                            <label for="shelfNumber">Shelf Number:</label>
+                            <input type="text" id="shelfNumber" name="shelf_number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rackNumber">Rack Number:</label>
+                            <input type="text" id="rackNumber" name="rack_number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookNumber">Book Number:</label>
+                            <input type="text" id="bookNumber" name="book_number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookTitle">Book Title:</label>
+                            <input type="text" id="bookTitle" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="author">Author:</label>
+                            <input type="text" id="author" name="author" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category:</label>
+                            <select id="category" name="category">
+                                <option value="Other">Other</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science">Science</option>
+                                <option value="Technology">Technology</option>
+                                <option value="History">History</option>
+                                <option value="Biography">Biography</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Quantity:</label>
+                            <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                        </div>
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-primary">Add Book</button>
+                            <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
+                        </div>
+                    </form>
+
+                    <div class="panel" style="margin-top: 20px;">
+                        <h3>Borrower Information</h3>
+                        <div class="form-group">
+                            <label for="memberSelect">Select Member:</label>
+                            <div class="letter-shortcuts" id="letterShortcuts">
+                                <span class="letter-hint">Quick jump:</span>
+                                <div class="letter-buttons" id="letterButtons">
+                                    <!-- Letter buttons will be generated by JavaScript -->
+                                </div>
+                            </div>
+                            <select id="memberSelect" onchange="updateBorrowerInfo()">
+                                <option value="">-- Select Member --</option>
+                                <option value="manual">Manual Entry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="borrowerName">Borrower Name:</label>
+                            <input type="text" id="borrowerName" placeholder="Enter borrower name for checkout">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Search and Filter -->
+            <div class="right-panel">
+                <div class="panel">
+                    <h3>Search and Filter</h3>
+                    <div class="form-group">
+                        <label for="search">Search:</label>
+                        <input type="text" id="search" placeholder="Search by title, author, or book number" onkeyup="searchBooks()">
+                    </div>
+                    <div class="form-group">
+                        <label for="filter">Filter by:</label>
+                        <select id="filter" onchange="searchBooks()">
+                            <option value="All">All</option>
+                            <option value="Available">Available</option>
+                            <option value="Borrowed">Borrowed</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="Technology">Technology</option>
+                            <option value="History">History</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="clearSearch()">Clear Search</button>
+                    </div>
+                </div>
+
+                <!-- Activity Logs Panel -->
+                <div class="panel logs-panel">
+                    <h3>Activity Logs</h3>
+                    <div class="logs-container" id="logsContainer">
+                        <div class="log-entry">
+                            <div class="log-time">System initialized</div>
+                            <div class="log-message">Library Management System started</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Inventory Table -->
+        <div class="table-container">
+            <div class="table-header">Book Inventory</div>
+            <div class="table-wrapper">
+                <table id="booksTable">
+                    <thead>
+                        <tr>
+                            <th>Shelf</th>
+                            <th>Rack</th>
+                            <th>Book Number</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Borrower</th>
+                            <th>Date Borrowed</th>
+                            <th>Due Date</th>
+                            <th>Date Added</th>
+                            <th>Actions</th>
+                            <th>
+                                <input type="checkbox" id="selectAll" onchange="toggleSelectAll()" title="Select All">
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksTableBody">
+                        <!-- Books will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bottom Buttons -->
+        <div class="bottom-buttons">
+            <button class="btn btn-danger" onclick="batchDeleteSelected()">Batch Delete Selected</button>
+            <button class="btn btn-danger" onclick="deleteSelected()">Delete Selected</button>
+            <button class="btn btn-success" onclick="checkoutSelected()">Checkout Book</button>
+            <button class="btn btn-warning" onclick="checkinSelected()">Check-in Book</button>
+            <button class="btn btn-primary" onclick="showOverdue()">Overdue Books</button>
+            <button class="btn btn-primary" onclick="showReports()">Reports</button>
+        </div>
+    </div>
+
+    <!-- Overdue Books Modal -->
+    <div id="overdueModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('overdueModal')">&times;</span>
+            <h2>Overdue Books</h2>
+            <div id="overdueContent"></div>
+        </div>
+    </div>
+
+    <!-- Reports Modal -->
+    <div id="reportsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('reportsModal')">&times;</span>
+            <h2>Library Reports</h2>
+            <div id="reportsContent"></div>
+        </div>
+    </div>
+
+    <!-- Edit Book Modal -->
+    <div id="editBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('editBookModal')">&times;</span>
+            <h2>Edit Book</h2>
+            <form id="editBookForm">
+                <div class="form-group">
+                    <label for="editBookNumber">Book Number:</label>
+                    <input type="text" id="editBookNumber" name="book_number" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="editShelfNumber">Shelf Number:</label>
+                    <input type="text" id="editShelfNumber" name="shelf_number" required>
+                </div>
+                <div class="form-group">
+                    <label for="editRackNumber">Rack Number:</label>
+                    <input type="text" id="editRackNumber" name="rack_number" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTitle">Title:</label>
+                    <input type="text" id="editTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAuthor">Author:</label>
+                    <input type="text" id="editAuthor" name="author" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCategory">Category:</label>
+                    <select id="editCategory" name="category" required>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="History">History</option>
+                        <option value="Biography">Biography</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Update Book</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editBookModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <script>
+        let selectedBookNumbers = new Set();
+
+        // Load books on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBooks();
+            loadMembers();
+            loadActivityLogs();
+            
+            // Ensure all modals are hidden on page load
+            const modals = ['editBookModal', 'overdueModal', 'reportsModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        // Load activity logs from server
+        function loadActivityLogs() {
+            fetch('/api/logs')
+                .then(response => response.json())
+                .then(logs => {
+                    displayLogs(logs);
+                })
+                .catch(error => {
+                    console.error('Error loading logs:', error);
+                });
+        }
+
+        // Display logs from server data
+        function displayLogs(logs) {
+            const logsContainer = document.getElementById('logsContainer');
+            if (!logsContainer) {
+                console.error('logsContainer not found!');
+                return;
+            }
+            
+            logsContainer.innerHTML = '';
+            
+            if (logs.length === 0) {
+                logsContainer.innerHTML = '<div class="log-entry"><div class="log-time">System</div><div class="log-message">No activity logs found</div></div>';
+                return;
+            }
+            
+            logs.forEach(log => {
+                const logEntry = document.createElement('div');
+                logEntry.className = `log-entry ${log.log_class || ''}`;
+                
+                const createdDate = new Date(log.created_at);
+                const timeString = createdDate.toLocaleString();
+                
+                logEntry.innerHTML = `
+                    <div class="log-time">${timeString}</div>
+                    <div class="log-message">${log.action}: ${log.message}</div>
+                `;
+                
+                logsContainer.appendChild(logEntry);
+            });
+        }
+
+        // Add log to server and refresh display
+        function addLog(action, message, logClass = '') {
+            fetch('/api/logs', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    action: action,
+                    message: message,
+                    log_class: logClass
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    loadActivityLogs(); // Refresh logs display
+                }
+            })
+            .catch(error => {
+                console.error('Error adding log:', error);
+            });
+        }
+
+        // Notification System Functions
+        function showNotification(message, type = 'info', duration = 4000) {
+            const notificationContainer = document.getElementById('notificationContainer');
+            if (!notificationContainer) {
+                console.error('notificationContainer not found!');
+                return;
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            notificationContainer.appendChild(notification);
+            
+            // Trigger animation
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // Auto remove after duration
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, duration);
+        }
+
+        function showCheckoutNotification(bookTitle, bookNumber, borrower) {
+            showNotification(`"${bookTitle}" (${bookNumber}) checked out to ${borrower}`, 'checkout', 5000);
+        }
+
+        function showCheckinNotification(bookTitle, bookNumber, borrower) {
+            showNotification(`"${bookTitle}" (${bookNumber}) returned by ${borrower || 'Unknown'}`, 'checkin', 5000);
+        }
+
+        function showAddBookNotification(bookTitle, bookNumber) {
+            showNotification(`Book "${bookTitle}" (${bookNumber}) added successfully`, 'success', 4000);
+        }
+
+        function showDeleteBookNotification(bookNumber) {
+            showNotification(`Book ${bookNumber} deleted successfully`, 'error', 4000);
+        }
+
+        function showAddMemberNotification(memberId, memberName) {
+            showNotification(`Member ${memberName} (${memberId}) registered successfully`, 'success', 4000);
+        }
+
+        function showDeleteMemberNotification(memberId, memberName) {
+            showNotification(`Member ${memberName} (${memberId}) deleted successfully`, 'error', 4000);
+        }
+
+        // Edit Book Functions
+        function editBook(bookNumber) {
+            console.log('editBook called with:', bookNumber); // Debug line
+            fetch(`/api/books/${bookNumber}`)
+                .then(response => response.json())
+                .then(book => {
+                    if (book.error) {
+                        showAlert(book.error, 'error');
+                        return;
+                    }
+                    
+                    // Populate edit form
+                    document.getElementById('editBookNumber').value = book.book_number;
+                    document.getElementById('editShelfNumber').value = book.shelf_number;
+                    document.getElementById('editRackNumber').value = book.rack_number;
+                    document.getElementById('editTitle').value = book.title;
+                    document.getElementById('editAuthor').value = book.author;
+                    document.getElementById('editCategory').value = book.category;
+                    
+                    // Show modal
+                    console.log('Showing edit modal'); // Debug line
+                    document.getElementById('editBookModal').style.display = 'block';
+                })
+                .catch(error => {
+                    showAlert('Error loading book details', 'error');
+                });
+        }
+
+        // Edit Book Form Submission
+        document.getElementById('editBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            const bookNumber = data.book_number;
+            
+            fetch(`/api/books/${bookNumber}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showAlert(data.error, 'error');
+                } else {
+                    showAlert(data.message, 'success');
+                    showNotification(`Book "${data.title}" updated successfully`, 'success', 4000);
+                    closeModal('editBookModal');
+                    loadBooks();
+                    addLog('Book Updated', `"${data.title}" (${data.book_number}) updated`, 'edit');
+                }
+            })
+            .catch(error => {
+                showAlert('Error updating book', 'error');
+            });
+        });
+
+        // Load members for dropdown
+        function loadMembers() {
+            fetch('/api/members/simple')
+                .then(response => response.json())
+                .then(members => {
+                    const memberSelect = document.getElementById('memberSelect');
+                    memberSelect.innerHTML = '<option value="">-- Select Member --</option><option value="manual">Manual Entry</option>';
+                    
+                    members.forEach(member => {
+                        memberSelect.innerHTML += `<option value="${member.member_id}">${member.name} (${member.member_id})</option>`;
+                    });
+                    
+                    // Generate letter shortcuts
+                    generateLetterShortcuts(members);
+                })
+                .catch(error => {
+                    console.error('Error loading members:', error);
+                });
+        }
+
+        // Generate letter shortcut buttons
+        function generateLetterShortcuts(members) {
+            const letterButtons = document.getElementById('letterButtons');
+            if (!letterButtons) return;
+            
+            // Get unique first letters of member names
+            const letters = new Set();
+            members.forEach(member => {
+                if (member.name && member.name.length > 0) {
+                    letters.add(member.name.charAt(0).toUpperCase());
+                }
+            });
+            
+            // Generate A-Z buttons
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            let buttonsHTML = '';
+            
+            alphabet.forEach(letter => {
+                const hasMembers = letters.has(letter);
+                const className = hasMembers ? 'letter-btn' : 'letter-btn disabled';
+                const onclick = hasMembers ? `onclick="jumpToLetter('${letter}')"` : '';
+                buttonsHTML += `<span class="${className}" ${onclick} title="${hasMembers ? 'Jump to ' + letter : 'No members starting with ' + letter}">${letter}</span>`;
+            });
+            
+            letterButtons.innerHTML = buttonsHTML;
+        }
+
+        // Jump to first member starting with specific letter
+        function jumpToLetter(letter) {
+            const memberSelect = document.getElementById('memberSelect');
+            const options = memberSelect.options;
+            
+            for (let i = 0; i < options.length; i++) {
+                const optionText = options[i].text;
+                if (optionText && optionText.trim().length > 0) {
+                    const firstChar = optionText.charAt(0).toUpperCase();
+                    if (firstChar === letter) {
+                        memberSelect.selectedIndex = i;
+                        memberSelect.focus();
+                        showNotification(`Jumped to members starting with "${letter}"`, 'info', 2000);
+                        return;
+                    }
+                }
+            }
+            
+            showNotification(`No members found starting with "${letter}"`, 'error', 2000);
+        }
+
+        // Update borrower info based on member selection
+        function updateBorrowerInfo() {
+            const memberSelect = document.getElementById('memberSelect');
+            const borrowerNameInput = document.getElementById('borrowerName');
+            
+            if (memberSelect.value === 'manual') {
+                borrowerNameInput.value = '';
+                borrowerNameInput.placeholder = 'Enter borrower name for checkout';
+                borrowerNameInput.disabled = false;
+            } else if (memberSelect.value) {
+                borrowerNameInput.value = memberSelect.options[memberSelect.selectedIndex].text.split(' (')[0];
+                borrowerNameInput.placeholder = 'Borrower name auto-filled from selected member';
+                borrowerNameInput.disabled = true;
+            } else {
+                borrowerNameInput.value = '';
+                borrowerNameInput.placeholder = 'Enter borrower name for checkout';
+                borrowerNameInput.disabled = false;
+            }
+        }
+
+        // Add book form submission
+        document.getElementById('addBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            fetch('/api/books', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showAlert(data.error, 'error');
+                } else {
+                    showAlert(data.message, 'success');
+                    // Show notification for each book added
+                    if (data.book_numbers && data.book_numbers.length > 0) {
+                        data.book_numbers.forEach(bookNumber => {
+                            showAddBookNotification(data.title || 'New Book', bookNumber);
+                        });
+                    } else {
+                        showAddBookNotification(data.title || 'New Book', data.book_number || 'Unknown');
+                    }
+                    if (data.quantity === 1) {
+                        addLog('Book Added', `"${data.title}" (${data.base_book_number}) added to library`, 'add');
+                    } else {
+                        addLog('Books Added', `${data.quantity} copies of "${data.title}" added: ${data.created_books.join(', ')}`, 'add');
+                    }
+                    clearForm();
+                    loadBooks();
+                }
+            })
+            .catch(error => {
+                showAlert('Error adding book', 'error');
+            });
+        });
+
+        function loadBooks() {
+            const searchTerm = document.getElementById('search').value;
+            const filterBy = document.getElementById('filter').value;
+            
+            fetch(`/api/books?search=${searchTerm}&filter=${filterBy}`)
+                .then(response => response.json())
+                .then(books => {
+                    displayBooks(books);
+                })
+                .catch(error => {
+                    showAlert('Error loading books', 'error');
+                });
+        }
+
+        function displayBooks(books) {
+            const tbody = document.getElementById('booksTableBody');
+            tbody.innerHTML = '';
+            
+            books.forEach(book => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${book.shelf_number}</td>
+                    <td>${book.rack_number}</td>
+                    <td>${book.book_number}</td>
+                    <td>${book.title}</td>
+                    <td>${book.author}</td>
+                    <td>${book.category}</td>
+                    <td class="status-${book.status.toLowerCase()}">${book.status}</td>
+                    <td>${book.borrower || ''}</td>
+                    <td>${book.date_borrowed || ''}</td>
+                    <td>${book.due_date || ''}</td>
+                    <td>${book.date_added}</td>
+                    <td>
+                        <input type="checkbox" name="selectedBooks" value="${book.book_number}" 
+                               onchange="toggleBookSelection('${book.book_number}')">
+                        <button class="btn btn-edit" onclick="editBook('${book.book_number}')" title="Edit Book">✏️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function selectBook(bookNumber) {
+            selectedBookNumber = bookNumber;
+        }
+
+        function toggleBookSelection(bookNumber) {
+            if (selectedBookNumbers.has(bookNumber)) {
+                selectedBookNumbers.delete(bookNumber);
+            } else {
+                selectedBookNumbers.add(bookNumber);
+            }
+            updateSelectAllCheckbox();
+        }
+
+        function toggleSelectAll() {
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const checkboxes = document.querySelectorAll('input[name="selectedBooks"]');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAllCheckbox.checked;
+                if (selectAllCheckbox.checked) {
+                    selectedBookNumbers.add(checkbox.value);
+                } else {
+                    selectedBookNumbers.delete(checkbox.value);
+                }
+            });
+        }
+
+        function updateSelectAllCheckbox() {
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const checkboxes = document.querySelectorAll('input[name="selectedBooks"]');
+            const checkedBoxes = document.querySelectorAll('input[name="selectedBooks"]:checked');
+            
+            if (checkedBoxes.length === 0) {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = false;
+            } else if (checkedBoxes.length === checkboxes.length) {
+                selectAllCheckbox.checked = true;
+                selectAllCheckbox.indeterminate = false;
+            } else {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = true;
+            }
+        }
+
+        function batchDeleteSelected() {
+            if (selectedBookNumbers.size === 0) {
+                showAlert('Please select at least one book to delete', 'error');
+                return;
+            }
+            
+            const bookNumbersArray = Array.from(selectedBookNumbers);
+            
+            if (confirm(`Are you sure you want to delete ${selectedBookNumbers.size} book(s)?`)) {
+                fetch('/api/books/batch-delete', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ book_numbers: bookNumbersArray })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showAlert(data.error, 'error');
+                    } else {
+                        showAlert(data.message, 'success');
+                        addLog('Batch Delete', `Deleted ${data.deleted_books.length} books: ${data.deleted_books.join(', ')}`, 'delete');
+                        loadBooks();
+                        selectedBookNumbers.clear();
+                        document.getElementById('selectAll').checked = false;
+                    }
+                })
+                .catch(error => {
+                    showAlert('Error deleting books', 'error');
+                });
+            }
+        }
+
+        function searchBooks() {
+            loadBooks();
+        }
+
+        function clearSearch() {
+            document.getElementById('search').value = '';
+            document.getElementById('filter').value = 'All';
+            loadBooks();
+        }
+
+        function clearForm() {
+            document.getElementById('addBookForm').reset();
+        }
+
+        function deleteSelected() {
+            if (selectedBookNumbers.size === 0) {
+                showAlert('Please select a book first', 'error');
+                return;
+            }
+            
+            if (selectedBookNumbers.size > 1) {
+                showAlert('Please select only one book for single delete, or use Batch Delete for multiple books', 'error');
+                return;
+            }
+            
+            const bookNumber = Array.from(selectedBookNumbers)[0];
+            
+            if (confirm('Are you sure you want to delete this book?')) {
+                fetch(`/api/books/${bookNumber}`, {
+                    method: 'DELETE'
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showAlert(data.error, 'error');
+                    } else {
+                        showAlert(data.message, 'success');
+                        addLog('Book Deleted', `Book ${data.book_number} deleted from library`, 'delete');
+                        loadBooks();
+                        selectedBookNumbers.clear();
+                        document.getElementById('selectAll').checked = false;
+                    }
+                })
+                .catch(error => {
+                    showAlert('Error deleting book', 'error');
+                });
+            }
+        }
+
+        function checkoutSelected() {
+            if (selectedBookNumbers.size === 0) {
+                showAlert('Please select a book first', 'error');
+                return;
+            }
+            
+            if (selectedBookNumbers.size > 1) {
+                showAlert('Please select only one book for checkout', 'error');
+                return;
+            }
+            
+            const bookNumber = Array.from(selectedBookNumbers)[0];
+            const memberSelect = document.getElementById('memberSelect');
+            const borrowerNameInput = document.getElementById('borrowerName');
+            const borrower = borrowerNameInput.value;
+            
+            if (!borrower) {
+                showAlert('Please enter borrower name', 'error');
+                return;
+            }
+            
+            const requestData = { borrower: borrower };
+            if (memberSelect.value && memberSelect.value !== 'manual') {
+                requestData.member_id = memberSelect.value;
+            }
+            
+            fetch(`/api/books/${bookNumber}/checkout`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(requestData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showAlert(data.error, 'error');
+                } else {
+                    showAlert(data.message, 'success');
+                    showCheckoutNotification(data.title, data.book_number, data.borrower);
+                    addLog('Book Checked Out', `"${data.title}" (${data.book_number}) checked out to ${data.borrower}`, 'checkout');
+                    borrowerNameInput.value = '';
+                    memberSelect.value = '';
+                    updateBorrowerInfo();
+                    loadBooks();
+                    selectedBookNumbers.clear();
+                    document.getElementById('selectAll').checked = false;
+                }
+            })
+            .catch(error => {
+                showAlert('Error checking out book', 'error');
+            });
+        }
+
+        function checkinSelected() {
+            if (selectedBookNumbers.size === 0) {
+                showAlert('Please select a book first', 'error');
+                return;
+            }
+            
+            if (selectedBookNumbers.size > 1) {
+                showAlert('Please select only one book for check-in', 'error');
+                return;
+            }
+            
+            const bookNumber = Array.from(selectedBookNumbers)[0];
+            
+            fetch(`/api/books/${bookNumber}/checkin`, {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showAlert(data.error, 'error');
+                } else {
+                    showAlert(data.message, 'success');
+                    showCheckinNotification(data.title, data.book_number, data.borrower);
+                    addLog('Book Checked In', `"${data.title}" (${data.book_number}) returned by ${data.borrower || 'Unknown'}`, 'checkin');
+                    loadBooks();
+                    selectedBookNumbers.clear();
+                    document.getElementById('selectAll').checked = false;
+                }
+            })
+            .catch(error => {
+                showAlert('Error checking in book', 'error');
+            });
+        }
+
+        function showOverdue() {
+            fetch('/api/overdue')
+                .then(response => response.json())
+                .then(books => {
+                    const content = document.getElementById('overdueContent');
+                    if (books.length === 0) {
+                        content.innerHTML = '<p>No overdue books found!</p>';
+                    } else {
+                        let html = '<table><thead><tr><th>Book Number</th><th>Title</th><th>Author</th><th>Borrower</th><th>Due Date</th><th>Days Overdue</th></tr></thead><tbody>';
+                        books.forEach(book => {
+                            html += `<tr>
+                                <td>${book.book_number}</td>
+                                <td>${book.title}</td>
+                                <td>${book.author}</td>
+                                <td>${book.borrower}</td>
+                                <td>${book.due_date}</td>
+                                <td class="overdue-days">${book.days_overdue} days</td>
+                            </tr>`;
+                        });
+                        html += '</tbody></table>';
+                        content.innerHTML = html;
+                    }
+                    document.getElementById('overdueModal').style.display = 'block';
+                })
+                .catch(error => {
+                    showAlert('Error loading overdue books', 'error');
+                });
+        }
+
+        function showReports() {
+            fetch('/api/reports')
+                .then(response => response.json())
+                .then(stats => {
+                    const content = document.getElementById('reportsContent');
+                    content.innerHTML = `
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">${stats.total_books}</div>
+                                <div class="stat-label">Total Books</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">${stats.available_books}</div>
+                                <div class="stat-label">Available Books</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">${stats.borrowed_books}</div>
+                                <div class="stat-label">Borrowed Books</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">${stats.overdue_books}</div>
+                                <div class="stat-label">Overdue Books</div>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('reportsModal').style.display = 'block';
+                })
+                .catch(error => {
+                    showAlert('Error loading reports', 'error');
+                });
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alertContainer.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
